@@ -15,14 +15,60 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   body { background:#141a33; font-family:Arial, Helvetica, sans-serif; }
   .pagina { max-width:540px; margin:0 auto; }
-  .secao { position:relative; line-height:0; }
+  .secao { line-height:0; }
   .secao img { width:100%; height:auto; display:block; }
-  /* Área clicável sobre o botão verde desenhado na imagem */
-  .cta { position:absolute; left:11%; right:11%; display:block; cursor:pointer; }
-  .cta-hero  { top:90.5%; height:6.5%; }
-  .cta-pilha { top:92.5%; height:5.5%; }
-  .cta-preco { top:66.5%; height:7.5%; }
-  .cta-faq   { top:92%;   height:6%; }
+  /* Botão de compra em HTML/CSS (link de verdade, sem imagem) */
+  .area-botao { text-align:center; padding:26px 28px 34px; line-height:1.4; }
+  .area-botao.navy  { background:linear-gradient(#0a1730,#101c3d); }
+  .area-botao.creme { background:#f5efdf; }
+  .botao {
+    position:relative; overflow:hidden; isolation:isolate;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    max-width:470px; min-height:64px; margin:0 auto; padding:18px 26px;
+    background:linear-gradient(180deg,#3ed97e 0%,#22b45e 48%,#12994e 100%);
+    color:#fff; text-decoration:none; text-align:center;
+    font-size:clamp(16px,4.6vw,21px); font-weight:800; letter-spacing:.4px; line-height:1.15;
+    border:1px solid rgba(255,255,255,.35); border-radius:999px;
+    box-shadow:0 14px 30px rgba(18,153,78,.45), 0 4px 0 #0b6e37, inset 0 1px 0 rgba(255,255,255,.55), inset 0 -10px 18px rgba(0,0,0,.14);
+    text-shadow:0 1px 2px rgba(0,0,0,.22);
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    animation:respirar 2.4s ease-in-out infinite;
+    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  }
+  .botao::before { /* brilho que atravessa o botão */
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%);
+    transform:translateX(-130%); animation:brilho 3.4s ease-in-out infinite;
+  }
+  .botao::after { /* seta */
+    content:"\2192"; font-size:1.25em; line-height:1; transition:transform .16s ease;
+  }
+  .botao:hover, .botao:focus-visible {
+    transform:translateY(-2px); filter:brightness(1.05);
+    box-shadow:0 18px 36px rgba(18,153,78,.55), 0 5px 0 #0b6e37, inset 0 1px 0 rgba(255,255,255,.6), inset 0 -10px 18px rgba(0,0,0,.14);
+    outline:none;
+  }
+  .botao:hover::after { transform:translateX(4px); }
+  .botao:active { transform:translateY(3px); box-shadow:0 6px 16px rgba(18,153,78,.45), 0 1px 0 #0b6e37, inset 0 1px 0 rgba(255,255,255,.5); }
+  .botao .onda { /* onda do clique (JS) */
+    position:absolute; z-index:0; border-radius:50%; pointer-events:none;
+    background:rgba(255,255,255,.55); transform:translate(-50%,-50%) scale(0);
+    animation:onda .65s ease-out forwards;
+  }
+  .botao.carregando { pointer-events:none; filter:saturate(.85); }
+  .botao.carregando::after {
+    content:""; width:20px; height:20px; flex:0 0 auto; border-radius:50%;
+    border:3px solid rgba(255,255,255,.4); border-top-color:#fff;
+    animation:girar .7s linear infinite;
+  }
+  @keyframes respirar { 0%,100%{scale:1} 50%{scale:1.022} }
+  @keyframes brilho { 0%,55%{transform:translateX(-130%)} 85%,100%{transform:translateX(130%)} }
+  @keyframes onda { to{transform:translate(-50%,-50%) scale(1); opacity:0} }
+  @keyframes girar { to{transform:rotate(360deg)} }
+  @media (prefers-reduced-motion: reduce) {
+    .botao, .botao::before { animation:none; }
+  }
+  .preco-linha { margin-top:16px; color:#e8b64c; font-weight:700; font-size:clamp(14px,4vw,17px); }
   footer { color:#9aa3c7; text-align:center; font-size:12px; line-height:1.5; padding:18px 24px 28px; }
 </style>
 
@@ -49,9 +95,12 @@ if (PIXEL_ID) {
 <main class="pagina">
 
   <section class="secao">
-    <img src="assets/secao-01-hero-540.webp" srcset="assets/secao-01-hero-540.webp 540w, assets/secao-01-hero.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1760" decoding="async" alt="Diário da Calma — 30 noites para acalmar a mente antes de dormir. Completo por R$27 no Pix." fetchpriority="high">
-    <a class="cta cta-hero" data-checkout href="#" aria-label="Quero o Diário da Calma completo"></a>
+    <img src="assets/secao-01-hero-540.webp" srcset="assets/secao-01-hero-540.webp 540w, assets/secao-01-hero.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1330" decoding="async" alt="Diário da Calma — 30 noites para acalmar a mente antes de dormir. Completo por R$27 no Pix." fetchpriority="high">
   </section>
+  <div class="area-botao navy">
+    <a class="botao" data-checkout href="#">QUERO O DIÁRIO DA CALMA COMPLETO</a>
+    <p class="preco-linha">R$27 no Pix &bull; R$37 no cartão &bull; garantia de 7 dias</p>
+  </div>
 
   <section class="secao">
     <img src="assets/secao-02-dor-540.webp" srcset="assets/secao-02-dor-540.webp 540w, assets/secao-02-dor.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1380" decoding="async" alt="Sua cabeça não desliga quando você deita?" loading="lazy">
@@ -66,19 +115,29 @@ if (PIXEL_ID) {
   </section>
 
   <section class="secao">
-    <img src="assets/secao-05-pilha-de-valor-540.webp" srcset="assets/secao-05-pilha-de-valor-540.webp 540w, assets/secao-05-pilha-de-valor.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1820" decoding="async" alt="Tudo isso por R$27: diário guiado de 30 noites, áudio de respiração de 5 minutos, ritual de 7 minutos, checklist da noite e mapa de gatilhos." loading="lazy">
-    <a class="cta cta-pilha" data-checkout href="#" aria-label="Quero o Diário da Calma completo"></a>
+    <img src="assets/secao-05-pilha-de-valor-540.webp" srcset="assets/secao-05-pilha-de-valor-540.webp 540w, assets/secao-05-pilha-de-valor.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1525" decoding="async" alt="Tudo isso por R$27: diário guiado de 30 noites, áudio de respiração de 5 minutos, ritual de 7 minutos, checklist da noite e mapa de gatilhos." loading="lazy">
+  </section>
+  <div class="area-botao navy">
+    <a class="botao" data-checkout href="#">QUERO O DIÁRIO DA CALMA COMPLETO</a>
+    <p class="preco-linha">Completo por R$27 no Pix &bull; R$37 no cartão &bull; garantia de 7 dias</p>
+  </div>
+
+  <section class="secao">
+    <img src="assets/secao-06-preco-topo-540.webp" srcset="assets/secao-06-preco-topo-540.webp 540w, assets/secao-06-preco-topo.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="810" decoding="async" alt="Diário da Calma completo por R$27 no Pix ou R$37 no cartão, com garantia de 7 dias." loading="lazy">
+  </section>
+  <div class="area-botao navy">
+    <a class="botao" data-checkout href="#">QUERO O DIÁRIO DA CALMA COMPLETO</a>
+  </div>
+  <section class="secao">
+    <img src="assets/secao-06-garantia-540.webp" srcset="assets/secao-06-garantia-540.webp 540w, assets/secao-06-garantia.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="370" decoding="async" alt="Garantia de 7 dias: peça o valor de volta sem formulário e sem letra miúda." loading="lazy">
   </section>
 
   <section class="secao">
-    <img src="assets/secao-06-preco-e-garantia-540.webp" srcset="assets/secao-06-preco-e-garantia-540.webp 540w, assets/secao-06-preco-e-garantia.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1340" decoding="async" alt="Diário da Calma completo por R$27 no Pix ou R$37 no cartão, com garantia de 7 dias." loading="lazy">
-    <a class="cta cta-preco" data-checkout href="#" aria-label="Quero o Diário da Calma completo"></a>
+    <img src="assets/secao-07-faq-e-aviso-540.webp" srcset="assets/secao-07-faq-e-aviso-540.webp 540w, assets/secao-07-faq-e-aviso.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1500" decoding="async" alt="Perguntas frequentes. O Diário da Calma não é terapia e não substitui acompanhamento profissional." loading="lazy">
   </section>
-
-  <section class="secao">
-    <img src="assets/secao-07-faq-e-aviso-540.webp" srcset="assets/secao-07-faq-e-aviso-540.webp 540w, assets/secao-07-faq-e-aviso.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1780" decoding="async" alt="Perguntas frequentes. O Diário da Calma não é terapia e não substitui acompanhamento profissional." loading="lazy">
-    <a class="cta cta-faq" data-checkout href="#" aria-label="Quero o Diário da Calma completo"></a>
-  </section>
+  <div class="area-botao creme">
+    <a class="botao" data-checkout href="#">QUERO O DIÁRIO DA CALMA COMPLETO</a>
+  </div>
 
   <footer>
     Diário da Calma — material digital de bem-estar e organização pessoal.<br>
@@ -88,14 +147,24 @@ if (PIXEL_ID) {
 
 <script>
 document.querySelectorAll('[data-checkout]').forEach(function (a) {
+  if (CHECKOUT_URL && CHECKOUT_URL.indexOf('COLE_AQUI') !== 0) a.href = CHECKOUT_URL;
   a.addEventListener('click', function (e) {
+    var r = a.getBoundingClientRect(), onda = document.createElement('span');
+    onda.className = 'onda';
+    var d = Math.max(r.width, r.height) * 2.2;
+    onda.style.width = onda.style.height = d + 'px';
+    onda.style.left = ((e.clientX || r.left + r.width / 2) - r.left) + 'px';
+    onda.style.top = ((e.clientY || r.top + r.height / 2) - r.top) + 'px';
+    a.appendChild(onda);
+    setTimeout(function () { onda.remove(); }, 700);
     if (!CHECKOUT_URL || CHECKOUT_URL.indexOf('COLE_AQUI') === 0) {
       e.preventDefault();
       alert('Checkout ainda não configurado. Cole o link do gateway em CHECKOUT_URL no index.html.');
       return;
     }
     if (window.fbq) fbq('track', 'InitiateCheckout');
-    a.href = CHECKOUT_URL;
+    a.classList.add('carregando');
+    a.textContent = 'ABRINDO O CHECKOUT...';
   });
 });
 </script>
