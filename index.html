@@ -17,50 +17,33 @@
   .pagina { max-width:540px; margin:0 auto; }
   .secao { line-height:0; }
   .secao img { width:100%; height:auto; display:block; }
-  /* Botão de compra em HTML/CSS (link de verdade, sem imagem) */
-  .area-botao { text-align:center; padding:26px 28px 34px; line-height:1.4; }
-  .area-botao.navy  { background:linear-gradient(#0a1730,#101c3d); }
+  .area-botao { text-align:center; padding:24px clamp(20px, 5vw, 28px) 32px; line-height:1.4; }
+  .area-botao.navy { background:linear-gradient(#0a1730, #101c3d); }
   .area-botao.creme { background:#f5efdf; }
   .botao {
-    position:relative; overflow:hidden; isolation:isolate;
-    display:flex; align-items:center; justify-content:center; gap:10px;
-    max-width:470px; min-height:64px; margin:0 auto; padding:18px 26px;
-    background:linear-gradient(180deg,#3ed97e 0%,#22b45e 48%,#12994e 100%);
-    color:#fff; text-decoration:none; text-align:center;
-    font-size:clamp(16px,4.6vw,21px); font-weight:800; letter-spacing:.4px; line-height:1.15;
-    border:1px solid rgba(255,255,255,.35); border-radius:999px;
-    box-shadow:0 14px 30px rgba(18,153,78,.45), 0 4px 0 #0b6e37, inset 0 1px 0 rgba(255,255,255,.55), inset 0 -10px 18px rgba(0,0,0,.14);
-    text-shadow:0 1px 2px rgba(0,0,0,.22);
-    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
-    animation:respirar 2.4s ease-in-out infinite;
-    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    max-width:440px;
+    min-height:58px;
+    margin:0 auto;
+    padding:14px clamp(14px, 4vw, 24px);
+    border:1px solid #92703c;
+    border-radius:14px;
+    background:#e8bf76;
+    color:#15203a;
+    box-shadow:0 4px 12px rgba(8,18,37,.22);
+    font-size:clamp(16px, 4vw, 19px);
+    font-weight:700;
+    line-height:1.25;
+    text-decoration:none;
   }
-  .botao::before { /* brilho que atravessa o botão */
-    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%);
-    transform:translateX(-130%); animation:brilho 3.4s ease-in-out infinite;
-  }
-  .botao::after { /* seta */
-    content:"\2192"; font-size:1.25em; line-height:1; transition:transform .16s ease;
-  }
-  .botao:hover, .botao:focus-visible {
-    transform:translateY(-2px); filter:brightness(1.05);
-    box-shadow:0 18px 36px rgba(18,153,78,.55), 0 5px 0 #0b6e37, inset 0 1px 0 rgba(255,255,255,.6), inset 0 -10px 18px rgba(0,0,0,.14);
-    outline:none;
-  }
-  .botao:hover::after { transform:translateX(4px); }
-  .botao:active { transform:translateY(3px); box-shadow:0 6px 16px rgba(18,153,78,.45), 0 1px 0 #0b6e37, inset 0 1px 0 rgba(255,255,255,.5); }
-  .botao .onda { /* onda do clique (JS) */
-    position:absolute; z-index:0; border-radius:50%; pointer-events:none;
-    background:rgba(255,255,255,.55); transform:translate(-50%,-50%) scale(0);
-    animation:onda .65s ease-out forwards;
-  }
-  @keyframes respirar { 0%,100%{scale:1} 50%{scale:1.022} }
-  @keyframes brilho { 0%,55%{transform:translateX(-130%)} 85%,100%{transform:translateX(130%)} }
-  @keyframes onda { to{transform:translate(-50%,-50%) scale(1); opacity:0} }
-  @media (prefers-reduced-motion: reduce) {
-    .botao, .botao::before { animation:none; }
-  }
+  .botao:hover { background:#f2ce8e; }
+  .botao:active { background:#ddb064; box-shadow:none; }
+  .botao:focus-visible { outline:3px solid #f6e3b8; outline-offset:4px; }
+  .area-botao.creme .botao:focus-visible { outline-color:#15203a; }
+  .botao-seta { flex:none; font-size:1.25em; line-height:1; }
   .preco-linha { margin-top:16px; color:#e8b64c; font-weight:700; font-size:clamp(14px,4vw,17px); }
   footer { color:#9aa3c7; text-align:center; font-size:12px; line-height:1.5; padding:18px 24px 28px; }
 </style>
@@ -91,7 +74,10 @@ if (PIXEL_ID) {
     <img src="assets/secao-01-hero-540.webp" srcset="assets/secao-01-hero-540.webp 540w, assets/secao-01-hero.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1330" decoding="async" alt="Diário da Calma — 30 noites para acalmar a mente antes de dormir. Completo por R$27 no Pix." fetchpriority="high">
   </section>
   <div class="area-botao navy">
-    <a class="botao" data-checkout href="#">QUERO O DIÁRIO DA CALMA COMPLETO</a>
+    <a class="botao" data-checkout href="#">
+      <span>Quero o Diário da Calma completo</span>
+      <span class="botao-seta" aria-hidden="true">&rarr;</span>
+    </a>
     <p class="preco-linha">R$27 no Pix &bull; R$37 no cartão &bull; garantia de 7 dias</p>
   </div>
 
@@ -111,7 +97,10 @@ if (PIXEL_ID) {
     <img src="assets/secao-05-pilha-de-valor-540.webp" srcset="assets/secao-05-pilha-de-valor-540.webp 540w, assets/secao-05-pilha-de-valor.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1525" decoding="async" alt="Tudo isso por R$27: diário guiado de 30 noites, áudio de respiração de 5 minutos, ritual de 7 minutos, checklist da noite e mapa de gatilhos." loading="lazy">
   </section>
   <div class="area-botao navy">
-    <a class="botao" data-checkout href="#">QUERO O DIÁRIO DA CALMA COMPLETO</a>
+    <a class="botao" data-checkout href="#">
+      <span>Quero o Diário da Calma completo</span>
+      <span class="botao-seta" aria-hidden="true">&rarr;</span>
+    </a>
     <p class="preco-linha">Completo por R$27 no Pix &bull; R$37 no cartão &bull; garantia de 7 dias</p>
   </div>
 
@@ -119,7 +108,10 @@ if (PIXEL_ID) {
     <img src="assets/secao-06-preco-topo-540.webp" srcset="assets/secao-06-preco-topo-540.webp 540w, assets/secao-06-preco-topo.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="810" decoding="async" alt="Diário da Calma completo por R$27 no Pix ou R$37 no cartão, com garantia de 7 dias." loading="lazy">
   </section>
   <div class="area-botao navy">
-    <a class="botao" data-checkout href="#">QUERO O DIÁRIO DA CALMA COMPLETO</a>
+    <a class="botao" data-checkout href="#">
+      <span>Quero o Diário da Calma completo</span>
+      <span class="botao-seta" aria-hidden="true">&rarr;</span>
+    </a>
   </div>
   <section class="secao">
     <img src="assets/secao-06-garantia-540.webp" srcset="assets/secao-06-garantia-540.webp 540w, assets/secao-06-garantia.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="370" decoding="async" alt="Garantia de 7 dias: peça o valor de volta sem formulário e sem letra miúda." loading="lazy">
@@ -129,7 +121,10 @@ if (PIXEL_ID) {
     <img src="assets/secao-07-faq-e-aviso-540.webp" srcset="assets/secao-07-faq-e-aviso-540.webp 540w, assets/secao-07-faq-e-aviso.webp 1080w" sizes="(max-width:540px) 100vw, 540px" width="1080" height="1500" decoding="async" alt="Perguntas frequentes. O Diário da Calma não é terapia e não substitui acompanhamento profissional." loading="lazy">
   </section>
   <div class="area-botao creme">
-    <a class="botao" data-checkout href="#">QUERO O DIÁRIO DA CALMA COMPLETO</a>
+    <a class="botao" data-checkout href="#">
+      <span>Quero o Diário da Calma completo</span>
+      <span class="botao-seta" aria-hidden="true">&rarr;</span>
+    </a>
   </div>
 
   <footer>
@@ -142,14 +137,6 @@ if (PIXEL_ID) {
 document.querySelectorAll('[data-checkout]').forEach(function (a) {
   if (CHECKOUT_URL && CHECKOUT_URL.indexOf('COLE_AQUI') !== 0) a.href = CHECKOUT_URL;
   a.addEventListener('click', function (e) {
-    var r = a.getBoundingClientRect(), onda = document.createElement('span');
-    onda.className = 'onda';
-    var d = Math.max(r.width, r.height) * 2.2;
-    onda.style.width = onda.style.height = d + 'px';
-    onda.style.left = ((e.clientX || r.left + r.width / 2) - r.left) + 'px';
-    onda.style.top = ((e.clientY || r.top + r.height / 2) - r.top) + 'px';
-    a.appendChild(onda);
-    setTimeout(function () { onda.remove(); }, 700);
     if (!CHECKOUT_URL || CHECKOUT_URL.indexOf('COLE_AQUI') === 0) {
       e.preventDefault();
       alert('Checkout ainda não configurado. Cole o link do gateway em CHECKOUT_URL no index.html.');
