@@ -55,16 +55,9 @@
     background:rgba(255,255,255,.55); transform:translate(-50%,-50%) scale(0);
     animation:onda .65s ease-out forwards;
   }
-  .botao.carregando { pointer-events:none; filter:saturate(.85); }
-  .botao.carregando::after {
-    content:""; width:20px; height:20px; flex:0 0 auto; border-radius:50%;
-    border:3px solid rgba(255,255,255,.4); border-top-color:#fff;
-    animation:girar .7s linear infinite;
-  }
   @keyframes respirar { 0%,100%{scale:1} 50%{scale:1.022} }
   @keyframes brilho { 0%,55%{transform:translateX(-130%)} 85%,100%{transform:translateX(130%)} }
   @keyframes onda { to{transform:translate(-50%,-50%) scale(1); opacity:0} }
-  @keyframes girar { to{transform:rotate(360deg)} }
   @media (prefers-reduced-motion: reduce) {
     .botao, .botao::before { animation:none; }
   }
@@ -163,8 +156,6 @@ document.querySelectorAll('[data-checkout]').forEach(function (a) {
       return;
     }
     if (window.fbq) fbq('track', 'InitiateCheckout');
-    a.classList.add('carregando');
-    a.textContent = 'ABRINDO O CHECKOUT...';
   });
 });
 </script>
